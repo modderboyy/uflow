@@ -1,0 +1,673 @@
+{
+  "$schema": "https://uflow.uz/schemas/palette/v1.json",
+  "$meta": {
+    "name": "uFlow Design Palette",
+    "design_overview": "With blur, liquid glass, minimal style with custom ui"
+    "version": "1.0.0",
+    "organization": "uflow",
+    "repository": "github.com/uflow/palette",
+    "description": "uFlow ekotizimining markaziy dizayn tizimi. Barcha platformalar (Web, Flutter, Mobile, Desktop) uchun yagona rang, tipografiya, spacing va komponent konfiguratsiyalari.",
+    "maintainers": ["uflow-core-team"],
+    "license": "MIT",
+    "created": "2026-05-11",
+    "platforms": ["web", "flutter", "react", "react-native", "figma", "canva"],
+    "ai_context": "Bu fayl uFlow ekotizimining dizayn tokenlaridir. Har bir token platformaga mos ravishda konvertatsiya qilinadi. AI bu faylni o'qib, barcha uFlow dasturlarida to'g'ri rang, o'lcham va stil ishlatishni ta'minlashi kerak."
+  },
+
+  "$docs": {
+    "usage": {
+      "overview": "PALETTE.json — uFlow ekotizimining yagona haqiqat manbai (Single Source of Truth). Bu faylni o'zgartirish barcha platformalarga avtomatik tarqaladi.",
+      "web": "CSS Variables yoki Tailwind config orqali import qiling. `@uflow/palette` npm paketi orqali ham ishlatish mumkin.",
+      "flutter": "uflow_palette.dart faylini generate qiling. `FlutterPalette.primary` kabi ishlatiladi.",
+      "react": "useTheme() hook orqali yoki styled-components theme provider orqali.",
+      "figma": "Figma plugin orqali tokenlarni import qiling.",
+      "ai_instructions": "AI assistant bu faylni context sifatida olib, kod generatsiya qilayotganda faqat shu tokenlardan foydalanishi shart. Masalan Flutter widgetda primaryColor ishlatilsa — bu PALETTE.color.brand.primary.DEFAULT qiymatiga teng bo'lishi kerak."
+    },
+    "token_anatomy": {
+      "description": "Har bir token: category.group.variant.state strukturasiga ega",
+      "example": "color.brand.primary.DEFAULT = #0A6EFA",
+      "states": ["DEFAULT", "hover", "active", "disabled", "subtle", "on"]
+    },
+    "naming_convention": {
+      "rule": "camelCase ichida, JSON key sifatida SCREAMING_SNAKE yoki dot.notation ishlatilmaydi",
+      "example": "color.neutral.gray[100] → CSS: --uflow-color-neutral-gray-100"
+    }
+  },
+
+  "color": {
+    "$docs": "Barcha rang tokenlari. 'on' prefix — o'sha fonda ishlatiladigan matn/icon rangi.",
+
+    "brand": {
+      "$docs": "uFlow brend ranglari. Primary — asosiy harakat rangi.",
+      "primary": {
+        "DEFAULT": "#0A6EFA",
+        "50":  "#EBF2FF",
+        "100": "#D6E6FF",
+        "200": "#AECBFF",
+        "300": "#7AAAFF",
+        "400": "#4787FF",
+        "500": "#0A6EFA",
+        "600": "#0058D4",
+        "700": "#0044A8",
+        "800": "#003282",
+        "900": "#001F57",
+        "hover": "#0058D4",
+        "active": "#0044A8",
+        "disabled": "#AECBFF",
+        "subtle": "#EBF2FF",
+        "on": "#FFFFFF"
+      },
+      "secondary": {
+        "DEFAULT": "#7C3AED",
+        "50":  "#F5F0FF",
+        "100": "#EDE0FF",
+        "200": "#D4BFFF",
+        "300": "#B494FF",
+        "400": "#9B6BFF",
+        "500": "#7C3AED",
+        "600": "#6425D4",
+        "700": "#4E18A8",
+        "800": "#390E7A",
+        "900": "#230750",
+        "hover": "#6425D4",
+        "active": "#4E18A8",
+        "disabled": "#D4BFFF",
+        "subtle": "#F5F0FF",
+        "on": "#FFFFFF"
+      },
+      "accent": {
+        "DEFAULT": "#00C9A7",
+        "50":  "#E6FBF7",
+        "100": "#CCFAEF",
+        "200": "#99F4DF",
+        "300": "#5DECC9",
+        "400": "#1FE0B5",
+        "500": "#00C9A7",
+        "600": "#00A388",
+        "700": "#007D6A",
+        "800": "#00574B",
+        "900": "#00302A",
+        "hover": "#00A388",
+        "active": "#007D6A",
+        "disabled": "#99F4DF",
+        "subtle": "#E6FBF7",
+        "on": "#FFFFFF"
+      }
+    },
+
+    "neutral": {
+      "$docs": "Neytral ranglar — fon, chegara, matn uchun.",
+      "white": "#FFFFFF",
+      "black": "#0A0A0F",
+      "gray": {
+        "50":  "#F8F9FC",
+        "100": "#F1F3F9",
+        "200": "#E2E6F0",
+        "300": "#C8CFE0",
+        "400": "#9AA3BC",
+        "500": "#6B7594",
+        "600": "#4C556F",
+        "700": "#343B52",
+        "800": "#1E2337",
+        "900": "#0F1221"
+      }
+    },
+
+    "semantic": {
+      "$docs": "Ma'no ranglari — holat va xabar bildirishlar uchun. Har bir range: icon, border, bg, text.",
+      "success": {
+        "DEFAULT": "#16A34A",
+        "subtle":  "#F0FDF4",
+        "border":  "#86EFAC",
+        "text":    "#15803D",
+        "on":      "#FFFFFF"
+      },
+      "warning": {
+        "DEFAULT": "#D97706",
+        "subtle":  "#FFFBEB",
+        "border":  "#FCD34D",
+        "text":    "#B45309",
+        "on":      "#FFFFFF"
+      },
+      "error": {
+        "DEFAULT": "#DC2626",
+        "subtle":  "#FEF2F2",
+        "border":  "#FCA5A5",
+        "text":    "#B91C1C",
+        "on":      "#FFFFFF"
+      },
+      "info": {
+        "DEFAULT": "#0A6EFA",
+        "subtle":  "#EBF2FF",
+        "border":  "#7AAAFF",
+        "text":    "#0044A8",
+        "on":      "#FFFFFF"
+      }
+    },
+
+    "surface": {
+      "$docs": "Fon sathlar ierarxiyasi. page → card → overlay tartibida chuqurlashadi.",
+      "page":     "#F8F9FC",
+      "card":     "#FFFFFF",
+      "overlay":  "#FFFFFF",
+      "sunken":   "#F1F3F9",
+      "raised":   "#FFFFFF",
+      "inverse":  "#1E2337"
+    },
+
+    "text": {
+      "$docs": "Matn ranglari. primary — sarlavhalar, secondary — tavsiflar, disabled — o'chirilgan.",
+      "primary":   "#0F1221",
+      "secondary": "#4C556F",
+      "tertiary":  "#9AA3BC",
+      "disabled":  "#C8CFE0",
+      "inverse":   "#FFFFFF",
+      "link":      "#0A6EFA",
+      "linkHover": "#0044A8"
+    },
+
+    "border": {
+      "$docs": "Chegara ranglari.",
+      "default":  "#E2E6F0",
+      "strong":   "#C8CFE0",
+      "focus":    "#0A6EFA",
+      "error":    "#DC2626",
+      "inverse":  "#343B52"
+    },
+
+    "dark": {
+      "$docs": "Dark mode override tokenlari. Faqat farq qiladigan tokenlar qayta yozilgan.",
+      "surface": {
+        "page":    "#0F1221",
+        "card":    "#1E2337",
+        "overlay": "#1E2337",
+        "sunken":  "#0A0A0F",
+        "raised":  "#343B52",
+        "inverse": "#F8F9FC"
+      },
+      "text": {
+        "primary":   "#F1F3F9",
+        "secondary": "#9AA3BC",
+        "tertiary":  "#6B7594",
+        "disabled":  "#343B52",
+        "inverse":   "#0F1221"
+      },
+      "border": {
+        "default":  "#343B52",
+        "strong":   "#4C556F",
+        "focus":    "#4787FF",
+        "error":    "#F87171",
+        "inverse":  "#C8CFE0"
+      }
+    }
+  },
+
+  "typography": {
+    "$docs": "Tipografiya tizimi. uFlow'da Inter asosiy, JetBrains Mono kod uchun ishlatiladi.",
+    "fontFamily": {
+      "sans":  ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+      "mono":  ["JetBrains Mono", "Fira Code", "ui-monospace", "monospace"],
+      "display": ["Inter", "ui-sans-serif", "sans-serif"]
+    },
+    "fontSize": {
+      "xs":   { "value": "11px", "lineHeight": "16px", "usage": "Badge, caption" },
+      "sm":   { "value": "13px", "lineHeight": "20px", "usage": "Helper text, label" },
+      "base": { "value": "15px", "lineHeight": "24px", "usage": "Body text" },
+      "md":   { "value": "16px", "lineHeight": "26px", "usage": "Body large" },
+      "lg":   { "value": "18px", "lineHeight": "28px", "usage": "Subtitle" },
+      "xl":   { "value": "20px", "lineHeight": "30px", "usage": "Heading 5" },
+      "2xl":  { "value": "24px", "lineHeight": "34px", "usage": "Heading 4" },
+      "3xl":  { "value": "30px", "lineHeight": "40px", "usage": "Heading 3" },
+      "4xl":  { "value": "36px", "lineHeight": "48px", "usage": "Heading 2" },
+      "5xl":  { "value": "48px", "lineHeight": "60px", "usage": "Heading 1" },
+      "6xl":  { "value": "64px", "lineHeight": "76px", "usage": "Display" }
+    },
+    "fontWeight": {
+      "regular":   400,
+      "medium":    500,
+      "semibold":  600,
+      "bold":      700,
+      "extrabold": 800
+    },
+    "letterSpacing": {
+      "tight":   "-0.02em",
+      "normal":  "0em",
+      "wide":    "0.02em",
+      "wider":   "0.05em",
+      "widest":  "0.1em"
+    },
+    "textStyles": {
+      "$docs": "Tayyor text stil kombinatsiyalari.",
+      "displayLarge":  { "fontSize": "6xl", "fontWeight": "bold",     "letterSpacing": "tight" },
+      "displayMedium": { "fontSize": "5xl", "fontWeight": "bold",     "letterSpacing": "tight" },
+      "h1":            { "fontSize": "4xl", "fontWeight": "bold",     "letterSpacing": "tight" },
+      "h2":            { "fontSize": "3xl", "fontWeight": "semibold", "letterSpacing": "tight" },
+      "h3":            { "fontSize": "2xl", "fontWeight": "semibold", "letterSpacing": "normal" },
+      "h4":            { "fontSize": "xl",  "fontWeight": "semibold", "letterSpacing": "normal" },
+      "h5":            { "fontSize": "lg",  "fontWeight": "medium",   "letterSpacing": "normal" },
+      "bodyLarge":     { "fontSize": "md",  "fontWeight": "regular",  "letterSpacing": "normal" },
+      "body":          { "fontSize": "base","fontWeight": "regular",  "letterSpacing": "normal" },
+      "bodySmall":     { "fontSize": "sm",  "fontWeight": "regular",  "letterSpacing": "normal" },
+      "label":         { "fontSize": "sm",  "fontWeight": "medium",   "letterSpacing": "wide" },
+      "caption":       { "fontSize": "xs",  "fontWeight": "regular",  "letterSpacing": "normal" },
+      "code":          { "fontSize": "sm",  "fontWeight": "regular",  "letterSpacing": "normal", "fontFamily": "mono" }
+    }
+  },
+
+  "spacing": {
+    "$docs": "Spacing tizimi. 4px asosida qurilgan. Barcha padding, margin, gap uchun faqat shu tokenlar ishlatilsin.",
+    "0":   "0px",
+    "px":  "1px",
+    "0.5": "2px",
+    "1":   "4px",
+    "1.5": "6px",
+    "2":   "8px",
+    "2.5": "10px",
+    "3":   "12px",
+    "3.5": "14px",
+    "4":   "16px",
+    "5":   "20px",
+    "6":   "24px",
+    "7":   "28px",
+    "8":   "32px",
+    "9":   "36px",
+    "10":  "40px",
+    "12":  "48px",
+    "14":  "56px",
+    "16":  "64px",
+    "20":  "80px",
+    "24":  "96px",
+    "32":  "128px",
+    "40":  "160px",
+    "48":  "192px",
+    "64":  "256px"
+  },
+
+  "borderRadius": {
+    "$docs": "Burchak yumaloqlash. uFlow — zamonaviy, lekin qattiq emas stil.",
+    "none":   "0px",
+    "xs":     "2px",
+    "sm":     "4px",
+    "md":     "8px",
+    "lg":     "12px",
+    "xl":     "16px",
+    "2xl":    "20px",
+    "3xl":    "24px",
+    "full":   "9999px",
+    "components": {
+      "button":  "8px",
+      "input":   "8px",
+      "card":    "12px",
+      "badge":   "9999px",
+      "modal":   "16px",
+      "tooltip": "6px",
+      "avatar":  "9999px",
+      "chip":    "9999px"
+    }
+  },
+
+  "shadow": {
+    "$docs": "Soya tizimi. Qanchalik yuqori ko'tarilgan bo'lsa, shunchalik kuchli soya.",
+    "none": "none",
+    "xs":   "0 1px 2px 0 rgba(10,14,33,0.05)",
+    "sm":   "0 1px 3px 0 rgba(10,14,33,0.08), 0 1px 2px -1px rgba(10,14,33,0.06)",
+    "md":   "0 4px 6px -1px rgba(10,14,33,0.08), 0 2px 4px -2px rgba(10,14,33,0.06)",
+    "lg":   "0 10px 15px -3px rgba(10,14,33,0.08), 0 4px 6px -4px rgba(10,14,33,0.05)",
+    "xl":   "0 20px 25px -5px rgba(10,14,33,0.08), 0 8px 10px -6px rgba(10,14,33,0.05)",
+    "2xl":  "0 25px 50px -12px rgba(10,14,33,0.20)",
+    "inner": "inset 0 2px 4px 0 rgba(10,14,33,0.06)",
+    "focus": "0 0 0 3px rgba(10,110,250,0.25)",
+    "focusError": "0 0 0 3px rgba(220,38,38,0.25)"
+  },
+
+  "animation": {
+    "$docs": "Animatsiya tokenlari. Barcha tranzitsiyalar faqat shu qiymatlardan foydalanishi kerak.",
+    "duration": {
+      "instant":  "50ms",
+      "fast":     "100ms",
+      "normal":   "200ms",
+      "slow":     "300ms",
+      "slower":   "500ms",
+      "slowest":  "700ms"
+    },
+    "easing": {
+      "linear":     "linear",
+      "easeIn":     "cubic-bezier(0.4, 0, 1, 1)",
+      "easeOut":    "cubic-bezier(0, 0, 0.2, 1)",
+      "easeInOut":  "cubic-bezier(0.4, 0, 0.2, 1)",
+      "spring":     "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "bounce":     "cubic-bezier(0.68, -0.55, 0.27, 1.55)"
+    },
+    "presets": {
+      "hover":      { "duration": "fast",   "easing": "easeOut" },
+      "fade":       { "duration": "normal", "easing": "easeInOut" },
+      "slide":      { "duration": "slow",   "easing": "easeOut" },
+      "modal":      { "duration": "slow",   "easing": "spring" },
+      "tooltip":    { "duration": "fast",   "easing": "easeOut" }
+    }
+  },
+
+  "zIndex": {
+    "$docs": "Z-tartib qatlamlari. Har doim shu tokenlardan foydalaning.",
+    "hide":     -1,
+    "base":     0,
+    "raised":   10,
+    "dropdown": 100,
+    "sticky":   200,
+    "overlay":  300,
+    "modal":    400,
+    "toast":    500,
+    "tooltip":  600,
+    "max":      9999
+  },
+
+  "breakpoint": {
+    "$docs": "Responsive breakpointlar. Mobile-first yondashuv.",
+    "xs":  "375px",
+    "sm":  "640px",
+    "md":  "768px",
+    "lg":  "1024px",
+    "xl":  "1280px",
+    "2xl": "1536px"
+  },
+
+  "components": {
+    "$docs": "Komponent darajasidagi tokenlar. Har bir komponentning barcha holatlari.",
+
+    "button": {
+      "$docs": "Button — uFlow'ning asosiy harakat elementi.",
+      "variants": {
+        "primary": {
+          "background":       "$color.brand.primary.DEFAULT",
+          "backgroundHover":  "$color.brand.primary.hover",
+          "backgroundActive": "$color.brand.primary.active",
+          "text":             "$color.brand.primary.on",
+          "border":           "transparent"
+        },
+        "secondary": {
+          "background":       "transparent",
+          "backgroundHover":  "$color.brand.primary.subtle",
+          "backgroundActive": "$color.brand.primary.100",
+          "text":             "$color.brand.primary.DEFAULT",
+          "border":           "$color.brand.primary.DEFAULT"
+        },
+        "ghost": {
+          "background":       "transparent",
+          "backgroundHover":  "$color.neutral.gray.100",
+          "backgroundActive": "$color.neutral.gray.200",
+          "text":             "$color.text.primary",
+          "border":           "transparent"
+        },
+        "danger": {
+          "background":       "$color.semantic.error.DEFAULT",
+          "backgroundHover":  "#B91C1C",
+          "backgroundActive": "#991B1B",
+          "text":             "$color.semantic.error.on",
+          "border":           "transparent"
+        },
+        "subtle": {
+          "background":       "$color.neutral.gray.100",
+          "backgroundHover":  "$color.neutral.gray.200",
+          "backgroundActive": "$color.neutral.gray.300",
+          "text":             "$color.text.primary",
+          "border":           "transparent"
+        }
+      },
+      "sizes": {
+        "xs": { "height": "28px", "paddingX": "10px", "fontSize": "$typography.fontSize.xs", "iconSize": "14px" },
+        "sm": { "height": "32px", "paddingX": "12px", "fontSize": "$typography.fontSize.sm", "iconSize": "16px" },
+        "md": { "height": "40px", "paddingX": "16px", "fontSize": "$typography.fontSize.base", "iconSize": "18px" },
+        "lg": { "height": "48px", "paddingX": "20px", "fontSize": "$typography.fontSize.md", "iconSize": "20px" },
+        "xl": { "height": "56px", "paddingX": "24px", "fontSize": "$typography.fontSize.lg", "iconSize": "22px" }
+      },
+      "borderRadius": "$borderRadius.components.button",
+      "fontWeight":   "$typography.fontWeight.semibold",
+      "transition":   "$animation.presets.hover",
+      "focusShadow":  "$shadow.focus",
+      "disabledOpacity": 0.45
+    },
+
+    "input": {
+      "$docs": "Text input, textarea, select uchun baza stillar.",
+      "background":        "$color.surface.card",
+      "backgroundFocus":   "$color.surface.card",
+      "backgroundDisabled":"$color.surface.sunken",
+      "border":            "$color.border.default",
+      "borderFocus":       "$color.border.focus",
+      "borderError":       "$color.border.error",
+      "text":              "$color.text.primary",
+      "placeholder":       "$color.text.tertiary",
+      "label":             "$color.text.secondary",
+      "helperText":        "$color.text.tertiary",
+      "errorText":         "$color.semantic.error.text",
+      "borderRadius":      "$borderRadius.components.input",
+      "sizes": {
+        "sm": { "height": "32px", "paddingX": "10px", "fontSize": "$typography.fontSize.sm" },
+        "md": { "height": "40px", "paddingX": "14px", "fontSize": "$typography.fontSize.base" },
+        "lg": { "height": "48px", "paddingX": "16px", "fontSize": "$typography.fontSize.md" }
+      },
+      "focusShadow":  "$shadow.focus",
+      "errorShadow":  "$shadow.focusError",
+      "transition":   "$animation.presets.hover"
+    },
+
+    "card": {
+      "$docs": "Kontent kartasi.",
+      "background":   "$color.surface.card",
+      "border":       "$color.border.default",
+      "borderRadius": "$borderRadius.components.card",
+      "shadow":       "$shadow.sm",
+      "shadowHover":  "$shadow.md",
+      "padding": {
+        "sm": "$spacing.4",
+        "md": "$spacing.6",
+        "lg": "$spacing.8"
+      }
+    },
+
+    "badge": {
+      "$docs": "Status badge va label.",
+      "borderRadius": "$borderRadius.components.badge",
+      "fontWeight":   "$typography.fontWeight.medium",
+      "sizes": {
+        "sm": { "height": "18px", "paddingX": "6px",  "fontSize": "$typography.fontSize.xs" },
+        "md": { "height": "22px", "paddingX": "8px",  "fontSize": "$typography.fontSize.xs" },
+        "lg": { "height": "26px", "paddingX": "10px", "fontSize": "$typography.fontSize.sm" }
+      },
+      "variants": {
+        "primary": { "background": "$color.brand.primary.subtle", "text": "$color.brand.primary.700" },
+        "success": { "background": "$color.semantic.success.subtle", "text": "$color.semantic.success.text" },
+        "warning": { "background": "$color.semantic.warning.subtle", "text": "$color.semantic.warning.text" },
+        "error":   { "background": "$color.semantic.error.subtle",   "text": "$color.semantic.error.text" },
+        "info":    { "background": "$color.semantic.info.subtle",    "text": "$color.semantic.info.text" },
+        "neutral": { "background": "$color.neutral.gray.100",        "text": "$color.text.secondary" }
+      }
+    },
+
+    "avatar": {
+      "$docs": "Foydalanuvchi avatari.",
+      "borderRadius": "$borderRadius.components.avatar",
+      "sizes": {
+        "xs":  { "size": "24px", "fontSize": "$typography.fontSize.xs" },
+        "sm":  { "size": "32px", "fontSize": "$typography.fontSize.sm" },
+        "md":  { "size": "40px", "fontSize": "$typography.fontSize.base" },
+        "lg":  { "size": "48px", "fontSize": "$typography.fontSize.lg" },
+        "xl":  { "size": "64px", "fontSize": "$typography.fontSize.2xl" },
+        "2xl": { "size": "80px", "fontSize": "$typography.fontSize.3xl" }
+      },
+      "fallbackBackground": "$color.brand.primary.subtle",
+      "fallbackText":       "$color.brand.primary.DEFAULT"
+    },
+
+    "modal": {
+      "$docs": "Dialog va modal oynalar.",
+      "background":     "$color.surface.overlay",
+      "backdropColor":  "rgba(10,14,33,0.5)",
+      "borderRadius":   "$borderRadius.components.modal",
+      "shadow":         "$shadow.2xl",
+      "padding":        "$spacing.6",
+      "widths": {
+        "sm":   "400px",
+        "md":   "560px",
+        "lg":   "720px",
+        "xl":   "900px",
+        "full": "100%"
+      },
+      "zIndex": "$zIndex.modal"
+    },
+
+    "toast": {
+      "$docs": "Bildirishnoma toast.",
+      "borderRadius": "$borderRadius.lg",
+      "shadow":       "$shadow.lg",
+      "padding":      { "x": "$spacing.4", "y": "$spacing.3" },
+      "zIndex":       "$zIndex.toast",
+      "variants": {
+        "success": { "background": "$color.semantic.success.DEFAULT", "text": "#FFFFFF", "icon": "check-circle" },
+        "error":   { "background": "$color.semantic.error.DEFAULT",   "text": "#FFFFFF", "icon": "x-circle" },
+        "warning": { "background": "$color.semantic.warning.DEFAULT", "text": "#FFFFFF", "icon": "alert-triangle" },
+        "info":    { "background": "$color.brand.primary.DEFAULT",    "text": "#FFFFFF", "icon": "info" }
+      }
+    },
+
+    "table": {
+      "$docs": "Data table stillar.",
+      "headerBackground":  "$color.surface.sunken",
+      "headerText":        "$color.text.secondary",
+      "rowBackground":     "$color.surface.card",
+      "rowBackgroundAlt":  "$color.surface.sunken",
+      "rowBackgroundHover":"$color.brand.primary.50",
+      "rowBorder":         "$color.border.default",
+      "cellPadding":       { "x": "$spacing.4", "y": "$spacing.3" },
+      "fontSize":          "$typography.fontSize.sm"
+    },
+
+    "nav": {
+      "$docs": "Sidebar va top navigatsiya.",
+      "background":          "$color.surface.card",
+      "border":              "$color.border.default",
+      "itemText":            "$color.text.secondary",
+      "itemTextActive":      "$color.brand.primary.DEFAULT",
+      "itemBackground":      "transparent",
+      "itemBackgroundHover": "$color.neutral.gray.100",
+      "itemBackgroundActive":"$color.brand.primary.subtle",
+      "itemBorderRadius":    "$borderRadius.md",
+      "iconColor":           "$color.text.tertiary",
+      "iconColorActive":     "$color.brand.primary.DEFAULT"
+    },
+
+    "tooltip": {
+      "$docs": "Tooltip va popover.",
+      "background":   "$color.neutral.gray.900",
+      "text":         "$color.neutral.white",
+      "borderRadius": "$borderRadius.components.tooltip",
+      "padding":      { "x": "$spacing.2", "y": "$spacing.1.5" },
+      "fontSize":     "$typography.fontSize.xs",
+      "shadow":       "$shadow.lg",
+      "zIndex":       "$zIndex.tooltip",
+      "maxWidth":     "260px"
+    }
+  },
+
+  "grid": {
+    "$docs": "Sahifa grid tizimi.",
+    "columns": 12,
+    "gutter": {
+      "xs":  "$spacing.4",
+      "sm":  "$spacing.4",
+      "md":  "$spacing.6",
+      "lg":  "$spacing.6",
+      "xl":  "$spacing.8",
+      "2xl": "$spacing.8"
+    },
+    "margin": {
+      "xs":  "$spacing.4",
+      "sm":  "$spacing.6",
+      "md":  "$spacing.8",
+      "lg":  "$spacing.10",
+      "xl":  "$spacing.12",
+      "2xl": "auto"
+    },
+    "maxWidth": "1280px"
+  },
+
+  "icon": {
+    "$docs": "Icon tizimi. uFlow Lucide Icons kutubxonasini asosiy sifatida ishlatadi.",
+    "library": "lucide",
+    "fallbackLibrary": "heroicons",
+    "sizes": {
+      "xs":  "12px",
+      "sm":  "16px",
+      "md":  "20px",
+      "lg":  "24px",
+      "xl":  "32px",
+      "2xl": "48px"
+    },
+    "strokeWidth": {
+      "thin":    1.5,
+      "regular": 2,
+      "bold":    2.5
+    }
+  },
+
+  "platform": {
+    "$docs": "Platformaga xos konfiguratsiyalar.",
+
+    "flutter": {
+      "$docs": "Flutter uchun Material 3 mapping. uflow_palette.dart auto-generated bo'ladi.",
+      "seedColor": "#0A6EFA",
+      "brightness": "Brightness.light",
+      "fontPackage": "inter",
+      "elevations": {
+        "level0": 0,
+        "level1": 1,
+        "level2": 3,
+        "level3": 6,
+        "level4": 8,
+        "level5": 12
+      }
+    },
+
+    "tailwind": {
+      "$docs": "Tailwind CSS v3/v4 config uchun. tailwind.config.js ga import qilinadi.",
+      "prefix": "uflow",
+      "darkMode": "class",
+      "extend": true
+    },
+
+    "cssVariables": {
+      "$docs": "CSS custom properties prefix. --uflow- bilan boshlanadi.",
+      "prefix": "--uflow",
+      "scope": ":root"
+    },
+
+    "figma": {
+      "$docs": "Figma Variables va Styles uchun collection nomi.",
+      "collection": "uFlow/Palette",
+      "modes": ["Light", "Dark"]
+    }
+  },
+
+  "ai": {
+    "$docs": "AI assistant uchun maxsus ko'rsatmalar va kontekst.",
+    "systemDescription": "uFlow — O'zbekistonda ishlab chiqilgan ekotizim bo'lib, web, mobile va desktop platformalarni qamrab oladi. Barcha UI ushbu palette asosida qurilishi shart.",
+    "rules": [
+      "Har doim faqat PALETTE.json tokenlarini ishlatish — qo'lda rang kodi yozish man etilgan.",
+      "Dark mode uchun color.dark namespace ostidagi override tokenlarni ishlat.",
+      "Komponent stillar components namespace ichida aniqlangan — to'g'ridan to'g'ri shu qiymatlarni reference qil.",
+      "Spacing uchun faqat spacing tokenlari — masalan spacing.4 = 16px.",
+      "Animatsiya uchun animation.presets dan foydalanish.",
+      "Semantik ranglar (success, warning, error, info) faqat o'z maqsadi uchun ishlatilsin.",
+      "Flutter kodida primary = color.brand.primary.DEFAULT, onPrimary = color.brand.primary.on.",
+      "Barcha border radiuslari borderRadius.components namespace ichida.",
+      "Icon hajmi icon.sizes tokenlarida — 'md' = 20px standart.",
+      "Z-index uchun zIndex tokenlari — hech qachon qo'lda raqam yozma."
+    ],
+    "codeExamples": {
+      "web_css": ":root { --uflow-primary: #0A6EFA; --uflow-primary-hover: #0058D4; }",
+      "web_tailwind": "bg-[--uflow-primary] hover:bg-[--uflow-primary-hover]",
+      "flutter": "color: FlutterPalette.brandPrimaryDefault",
+      "react": "const { colors } = usePalette(); style={{ color: colors.brand.primary.DEFAULT }}"
+    }
+  }
+}
